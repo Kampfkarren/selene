@@ -2,6 +2,11 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.32.0...HEAD)
+### Added
+- Updated internal parser, adding support for Luau `while local` and `while const` bindings.
+
+### Fixed
+- Fixed Luau table type indexers whose key type starts with a string literal failing to parse.
 
 ## [0.32.0](https://github.com/Kampfkarren/selene/releases/tag/0.32.0) - 2026-10-01
 ### Added

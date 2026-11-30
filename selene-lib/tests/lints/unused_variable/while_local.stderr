@@ -1,0 +1,6 @@
+error[unused_variable]: unusedItem is assigned a value, but never used
+  ┌─ while_local.lua:1:13
+  │
+1 │ while local unusedItem = nextItem() do
+  │             ^^^^^^^^^^
+
