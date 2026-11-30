@@ -1,0 +1,9 @@
+error[shadowing]: shadowing variable `item`
+  ┌─ while_local.lua:3:13
+  │
+1 │ local item = nextItem()
+  │       ---- previously defined here
+2 │ 
+3 │ while local item = nextItem() do
+  │             ^^^^
+

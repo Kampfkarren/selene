@@ -116,4 +116,15 @@ mod tests {
             TestUtilConfig::luau(),
         );
     }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_while_local() {
+        test_lint_config(
+            ShadowingLint::new(ShadowingConfig::default()).unwrap(),
+            "shadowing",
+            "while_local",
+            TestUtilConfig::luau(),
+        );
+    }
 }

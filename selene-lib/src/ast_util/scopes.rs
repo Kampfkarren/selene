@@ -11,7 +11,7 @@ use full_moon::{
 };
 
 #[cfg(feature = "roblox")]
-use full_moon::ast::luau::{ConstAssignment, ConstFunction, IfConditionBinding};
+use full_moon::ast::luau::{ConditionBinding, ConstAssignment, ConstFunction};
 use id_arena::{Arena, Id};
 
 use crate::ast_util::extract_static_token;
@@ -555,7 +555,7 @@ impl ScopeVisitor {
     #[cfg(feature = "roblox")]
     fn read_if_expression_branch(
         &mut self,
-        binding: Option<&IfConditionBinding>,
+        binding: Option<&ConditionBinding>,
         condition: &ast::Expression,
         expression: &ast::Expression,
     ) {
@@ -570,7 +570,7 @@ impl ScopeVisitor {
             self.scope_stack.push(scope_id);
         } else {
             self.open_scope(expression);
-            self.define_if_condition_binding(binding, condition);
+            self.define_condition_binding(binding, condition);
             self.if_expression_binding_scopes
                 .insert(expression_range, self.current_scope_id());
         }
@@ -580,9 +580,9 @@ impl ScopeVisitor {
     }
 
     #[cfg(feature = "roblox")]
-    fn define_if_condition_binding(
+    fn define_condition_binding(
         &mut self,
-        binding: &IfConditionBinding,
+        binding: &ConditionBinding,
         condition: &ast::Expression,
     ) {
         let name = binding.name();
@@ -1000,7 +1000,7 @@ impl Visitor for ScopeVisitor {
 
         #[cfg(feature = "roblox")]
         if let Some(binding) = else_if.binding() {
-            self.define_if_condition_binding(binding, else_if.condition());
+            self.define_condition_binding(binding, else_if.condition());
         }
     }
 
@@ -1122,7 +1122,7 @@ impl Visitor for ScopeVisitor {
 
         #[cfg(feature = "roblox")]
         if let Some(binding) = if_block.binding() {
-            self.define_if_condition_binding(binding, if_block.condition());
+            self.define_condition_binding(binding, if_block.condition());
         }
 
         if let Some(else_block) = if_block.else_block() {
@@ -1227,6 +1227,11 @@ impl Visitor for ScopeVisitor {
     fn visit_while(&mut self, while_loop: &ast::While) {
         self.read_expression(while_loop.condition());
         self.open_scope(while_loop.block());
+
+        #[cfg(feature = "roblox")]
+        if let Some(binding) = while_loop.binding() {
+            self.define_condition_binding(binding, while_loop.condition());
+        }
     }
 
     fn visit_while_end(&mut self, _: &ast::While) {
