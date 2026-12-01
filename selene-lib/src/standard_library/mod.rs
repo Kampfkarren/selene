@@ -411,6 +411,7 @@ names! {
     "lua51" => "../../default_std/lua51.yml",
     "lua52" => "../../default_std/lua52.yml",
     "lua53" => "../../default_std/lua53.yml",
+    "lua54" => "../../default_std/lua54.yml",
     "luau" => "../../default_std/luau.yml",
 }
 
@@ -877,6 +878,17 @@ mod tests {
     fn valid_serde() {
         StandardLibrary::from_name("lua51").expect("lua51.toml wasn't found");
         StandardLibrary::from_name("lua52").expect("lua52.toml wasn't found");
+    }
+
+    #[test]
+    fn lua54_removes_bit32() {
+        let lua53 = StandardLibrary::from_name("lua53").unwrap();
+        let lua54 = StandardLibrary::from_name("lua54").unwrap();
+
+        assert!(lua53.find_global(&["bit32", "band"]).is_some());
+        assert!(lua54.find_global(&["bit32", "band"]).is_none());
+        assert!(lua54.find_global(&["warn"]).is_some());
+        assert!(lua54.find_global(&["coroutine", "close"]).is_some());
     }
 
     #[test]

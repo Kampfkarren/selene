@@ -795,6 +795,20 @@ mod tests {
         );
     }
 
+    #[cfg(feature = "lua54")]
+    #[test]
+    fn test_lua54() {
+        test_lint_config(
+            StandardLibraryLint::new(()).unwrap(),
+            "standard_library",
+            "lua54",
+            TestUtilConfig {
+                standard_library: StandardLibrary::from_name("lua54").unwrap(),
+                ..TestUtilConfig::default()
+            },
+        );
+    }
+
     #[test]
     fn test_math_on_types() {
         test_lint(
