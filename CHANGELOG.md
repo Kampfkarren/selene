@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Added
+- Added `vector.lerp` to the Luau standard library.
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added
