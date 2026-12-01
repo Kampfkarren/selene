@@ -1,0 +1,103 @@
+---
+base: lua53
+lua_versions:
+  - lua54
+globals:
+  bit32.arshift:
+    removed: true
+  bit32.band:
+    removed: true
+  bit32.bnot:
+    removed: true
+  bit32.bor:
+    removed: true
+  bit32.btest:
+    removed: true
+  bit32.bxor:
+    removed: true
+  bit32.extract:
+    removed: true
+  bit32.lrotate:
+    removed: true
+  bit32.lshift:
+    removed: true
+  bit32.replace:
+    removed: true
+  bit32.rrotate:
+    removed: true
+  bit32.rshift:
+    removed: true
+  collectgarbage:
+    args:
+      - required: false
+        type:
+          - collect
+          - count
+          - generational
+          - incremental
+          - isrunning
+          - restart
+          - setpause
+          - setstepmul
+          - step
+          - stop
+      - required: false
+        type: number
+      - required: false
+        type: number
+      - required: false
+        type: number
+  coroutine.close:
+    args:
+      - type:
+          display: coroutine
+  coroutine.isyieldable:
+    args:
+      - required: false
+        type:
+          display: coroutine
+    must_use: true
+  math.randomseed:
+    args:
+      - required: false
+        type: number
+      - required: false
+        type: number
+  string.gmatch:
+    args:
+      - type: string
+      - type: string
+      - required: false
+        type: number
+    must_use: true
+  utf8.codepoint:
+    args:
+      - type: string
+      - required: false
+        type: number
+      - required: false
+        type: number
+      - required: false
+        type: bool
+    must_use: true
+  utf8.codes:
+    args:
+      - type: string
+      - required: false
+        type: bool
+    must_use: true
+  utf8.len:
+    args:
+      - type: string
+      - required: false
+        type: number
+      - required: false
+        type: number
+      - required: false
+        type: bool
+    must_use: true
+  warn:
+    args:
+      - type: string
+      - required: false
+        type: "..."

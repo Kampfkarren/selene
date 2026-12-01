@@ -4,11 +4,12 @@ error[incorrect_standard_library_use]: standard library global `table` does not 
 1 │ table.unpack({ "lua 5.2" })
   │ ^^^^^^^^^^^^
   │
-  = `table.unpack` was found in the roblox, lua52, lua53, and luau standard libraries
+  = `table.unpack` was found in the roblox, lua52, lua53, lua54, and luau standard libraries
   = you can set the standard library by putting the following inside selene.toml:
     std = "roblox"
     std = "lua52"
     std = "lua53"
+    std = "lua54"
     std = "luau"
 
 error[undefined_variable]: `utf8` is not defined
@@ -17,9 +18,10 @@ error[undefined_variable]: `utf8` is not defined
 2 │ utf8.len("lua 5.3")
   │ ^^^^
   │
-  = `utf8` was found in the roblox, lua53, and luau standard libraries
+  = `utf8` was found in the roblox, lua53, lua54, and luau standard libraries
   = you can set the standard library by putting the following inside selene.toml:
     std = "roblox"
     std = "lua53"
+    std = "lua54"
     std = "luau"
 
