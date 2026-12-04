@@ -538,15 +538,15 @@ globals:
         type: number
     must_use: true
   Vector3.one:
-    property: read-only
+    struct: Vector3
   Vector3.xAxis:
-    property: read-only
+    struct: Vector3
   Vector3.yAxis:
-    property: read-only
+    struct: Vector3
   Vector3.zAxis:
-    property: read-only
+    struct: Vector3
   Vector3.zero:
-    property: read-only
+    struct: Vector3
   Vector3int16.new:
     args:
       - required: false
@@ -744,3 +744,67 @@ structs:
   Instance:
     "*":
       any: true
+  Vector3:
+    X:
+      property: read-only
+    Y:
+      property: read-only
+    Z:
+      property: read-only
+    Magnitude:
+      property: read-only
+    Unit:
+      struct: Vector3
+    Abs:
+      args: []
+      method: true
+    Angle:
+      args:
+        - type:
+            display: Vector3
+        - required: false
+          type:
+            display: Vector3
+      method: true
+    Ceil:
+      args: []
+      method: true
+    Cross:
+      args:
+        - type:
+            display: Vector3
+      method: true
+    Dot:
+      args:
+        - type:
+            display: Vector3
+      method: true
+    Floor:
+      args: []
+      method: true
+    FuzzyEq:
+      args:
+        - type:
+            display: Vector3
+        - required: false
+          type: number
+      method: true
+    Lerp:
+      args:
+        - type:
+            display: Vector3
+        - type: number
+      method: true
+    Max:
+      args:
+        - type:
+            display: Vector3
+      method: true
+    Min:
+      args:
+        - type:
+            display: Vector3
+      method: true
+    Sign:
+      args: []
+      method: true

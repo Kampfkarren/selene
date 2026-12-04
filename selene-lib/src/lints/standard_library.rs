@@ -698,6 +698,37 @@ impl From<ArgumentType> for PassedArgumentType {
 mod tests {
     use super::{super::test_util::*, *};
 
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_roblox_vector3_constant_members() {
+        let mut standard_library = StandardLibrary::roblox_base();
+        standard_library.extend(StandardLibrary::from_name("luau").unwrap());
+        let context = Context {
+            standard_library,
+            user_set_standard_library: Some(vec!["roblox".to_owned()]),
+        };
+        let lint = StandardLibraryLint::new(()).unwrap();
+        let check = |source| {
+            let ast = full_moon::parse(source).unwrap();
+            lint.pass(&ast, &context, &AstContext::from_ast(&ast))
+        };
+
+        assert!(check(
+            "local up = Vector3.new(0, 1, 0)
+             print(Vector3.yAxis:Cross(up))
+             print(Vector3.yAxis:Dot(up))
+             print(Vector3.one.Unit:Dot(up))
+             print(Vector3.zero.Magnitude)
+             print(Vector3.xAxis:Angle(up, Vector3.zAxis))
+             print(Vector3.xAxis:FuzzyEq(up))"
+        )
+        .is_empty());
+        assert_eq!(check("print(Vector3.yAxis:DoesNotExist())").len(), 1);
+        assert_eq!(check("Vector3.yAxis = Vector3.zero").len(), 1);
+        assert_eq!(check("Vector3.yAxis.X = 3").len(), 1);
+        assert_eq!(check("print(Vector3.yAxis:Dot())").len(), 1);
+    }
+
     #[test]
     fn test_name_path() {
         let ast = full_moon::parse("local x = foo; local y = foo.bar.baz").unwrap();
