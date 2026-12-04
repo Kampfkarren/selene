@@ -1,0 +1,12 @@
+error[unused_variable]: bar is assigned a value, but never used
+  ┌─ typeof.lua:4:7
+  │
+4 │ local bar = {}
+  │       ^^^
+
+error[unused_variable]: q is assigned a value, but never used
+   ┌─ typeof.lua:19:7
+   │
+19 │ local q: typeof(q) = 2
+   │       ^
+
