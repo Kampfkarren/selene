@@ -1,0 +1,33 @@
+error[shadowing]: shadowing variable `value`
+  ┌─ exports.lua:2:14
+  │
+1 │ local value = 1
+  │       ----- previously defined here
+2 │ export local value = 2
+  │              ^^^^^
+
+error[shadowing]: shadowing variable `constant`
+  ┌─ exports.lua:5:14
+  │
+4 │ const constant = 1
+  │       -------- previously defined here
+5 │ export const constant = 2
+  │              ^^^^^^^^
+
+error[shadowing]: shadowing variable `callback`
+  ┌─ exports.lua:8:17
+  │
+7 │ local function callback() end
+  │                -------- previously defined here
+8 │ export function callback() end
+  │                 ^^^^^^^^
+
+error[shadowing]: shadowing variable `exportedLocal`
+   ┌─ exports.lua:12:8
+   │
+10 │ export local exportedLocal = 1
+   │              ------------- previously defined here
+11 │ export function exportedFunction()
+12 │     local exportedLocal = 2
+   │           ^^^^^^^^^^^^^
+

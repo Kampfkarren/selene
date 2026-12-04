@@ -127,4 +127,15 @@ mod tests {
             TestUtilConfig::luau(),
         );
     }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_exports() {
+        test_lint_config(
+            ShadowingLint::new(ShadowingConfig::default()).unwrap(),
+            "shadowing",
+            "exports",
+            TestUtilConfig::luau(),
+        );
+    }
 }

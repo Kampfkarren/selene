@@ -314,6 +314,16 @@ impl Visitor for MapFunctionDefinitionVisitor<'_> {
         }
     }
 
+    #[cfg(feature = "roblox")]
+    fn visit_exported_function(&mut self, function: &ast::luau::ExportedFunction) {
+        let identifier = range(function.name());
+
+        if let Some(id) = self.find_variable(identifier) {
+            self.definitions
+                .insert(id, ParameterCount::from_function_body(function.body()));
+        }
+    }
+
     fn visit_function_declaration(&mut self, function: &ast::FunctionDeclaration) {
         let identifier = range(function.name());
 
@@ -421,6 +431,9 @@ impl Visitor for MismatchedArgCountVisitor<'_> {
 mod tests {
     use super::{super::test_util::test_lint, *};
 
+    #[cfg(feature = "roblox")]
+    use super::super::test_util::{test_lint_config, TestUtilConfig};
+
     #[test]
     fn test_mismatched_arg_count() {
         test_lint(
@@ -499,6 +512,17 @@ mod tests {
             MismatchedArgCountLint::new(()).unwrap(),
             "mismatched_arg_count",
             "multiple_definition_locations",
+        );
+    }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_exports() {
+        test_lint_config(
+            MismatchedArgCountLint::new(()).unwrap(),
+            "mismatched_arg_count",
+            "exports",
+            TestUtilConfig::luau(),
         );
     }
 }

@@ -164,12 +164,26 @@ struct UnbalancedAssignment {
 mod tests {
     use super::{super::test_util::test_lint, *};
 
+    #[cfg(feature = "roblox")]
+    use super::super::test_util::{test_lint_config, TestUtilConfig};
+
     #[test]
     fn test_unbalanced_assignments() {
         test_lint(
             UnbalancedAssignmentsLint::new(()).unwrap(),
             "unbalanced_assignments",
             "unbalanced_assignments",
+        );
+    }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_exports() {
+        test_lint_config(
+            UnbalancedAssignmentsLint::new(()).unwrap(),
+            "unbalanced_assignments",
+            "exports",
+            TestUtilConfig::luau(),
         );
     }
 }

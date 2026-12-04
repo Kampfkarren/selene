@@ -1,0 +1,18 @@
+error[unbalanced_assignments]: values on right side don't match up to the left side of the assignment
+  ┌─ exports.lua:1:24
+  │
+1 │ export local a, b, c = 1
+  │                        ^
+
+error[unbalanced_assignments]: values on right side don't match up to the left side of the assignment
+  ┌─ exports.lua:2:24
+  │
+2 │ export local d, e, f = 1, 2
+  │                        ^^^^
+
+error[unbalanced_assignments]: too many values on the right side of the assignment
+  ┌─ exports.lua:4:33
+  │
+4 │ export local j, k, l = 1, 2, 3, 4
+  │                                 ^
+
