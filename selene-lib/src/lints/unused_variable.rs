@@ -408,6 +408,17 @@ mod tests {
 
     #[cfg(feature = "roblox")]
     #[test]
+    fn test_typeof() {
+        test_lint_config(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "typeof",
+            TestUtilConfig::luau(),
+        );
+    }
+
+    #[cfg(feature = "roblox")]
+    #[test]
     fn test_types_generic_instantiation() {
         test_lint_config(
             UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),

@@ -879,6 +879,26 @@ impl Visitor for ScopeVisitor {
     }
 
     fn visit_local_assignment(&mut self, local_assignment: &ast::LocalAssignment) {
+        // Read typeof(...) in annotations before the new names shadow the old ones
+        #[cfg(feature = "roblox")]
+        {
+            use full_moon::visitors::Visit;
+
+            struct ReadTypeofs<'a>(&'a mut ScopeVisitor);
+
+            impl Visitor for ReadTypeofs<'_> {
+                fn visit_type_info(&mut self, type_info: &ast::luau::TypeInfo) {
+                    if let ast::luau::TypeInfo::Typeof { inner, .. } = type_info {
+                        self.0.read_expression(inner);
+                    }
+                }
+            }
+
+            for type_specifier in local_assignment.type_specifiers().flatten() {
+                type_specifier.visit(&mut ReadTypeofs(self));
+            }
+        }
+
         let mut expressions = local_assignment.expressions().iter();
 
         for name_token in local_assignment.names() {
@@ -1240,8 +1260,10 @@ impl Visitor for ScopeVisitor {
 
     #[cfg(feature = "roblox")]
     fn visit_type_info(&mut self, type_info: &ast::luau::TypeInfo) {
-        if let ast::luau::TypeInfo::Module { module, .. } = type_info {
-            self.read_name(module);
+        match type_info {
+            ast::luau::TypeInfo::Module { module, .. } => self.read_name(module),
+            ast::luau::TypeInfo::Typeof { inner, .. } => self.read_expression(inner),
+            _ => {}
         }
     }
 }
