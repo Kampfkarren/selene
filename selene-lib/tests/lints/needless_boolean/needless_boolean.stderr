@@ -1,0 +1,192 @@
+error[needless_boolean]: this if expression can be simplified to its condition
+  ┌─ needless_boolean.lua:2:11
+  │
+2 │ local _ = if x == y then true else false
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: x == y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+  ┌─ needless_boolean.lua:3:11
+  │
+3 │ local _ = if x ~= y then false else true
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: not (x ~= y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+  ┌─ needless_boolean.lua:4:11
+  │
+4 │ local _ = if x < y then true else false
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: x < y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+  ┌─ needless_boolean.lua:5:11
+  │
+5 │ local _ = if x >= y then false else true
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: not (x >= y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+  ┌─ needless_boolean.lua:6:11
+  │
+6 │ local _ = if not x then true else false
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: not x
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+  ┌─ needless_boolean.lua:7:11
+  │
+7 │ local _ = if not x then false else true
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: not not x
+
+error[needless_boolean]: this if expression can be simplified to its condition
+  ┌─ needless_boolean.lua:8:11
+  │
+8 │ local _ = if x == 1 and y == 2 then true else false
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: x == 1 and y == 2
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+  ┌─ needless_boolean.lua:9:11
+  │
+9 │ local _ = if x == 1 or not y then false else true
+  │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │
+  = try: not (x == 1 or not y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:10:11
+   │
+10 │ local _ = if true then true else false
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: true
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:13:11
+   │
+13 │ local _ = if (x == y) then true else false
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: x == y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:14:11
+   │
+14 │ local _ = if (x == y) then false else true
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: not (x == y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:15:11
+   │
+15 │ local _ = if x <= y then (true) else (false)
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: x <= y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:16:11
+   │
+16 │ local _ = if ((x > y)) then false else true
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: not (x > y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:19:7
+   │
+19 │ print(if x == y then true else false)
+   │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: x == y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:20:15
+   │
+20 │ local _ = if (if x == y then false else true) then 1 else 2
+   │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: not (x == y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:45:15
+   │
+45 │ local _ = not if x == y then true else false
+   │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (x == y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:46:16
+   │
+46 │ local _ = a == if x < y then true else false
+   │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (x < y)
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:47:16
+   │
+47 │ local _ = a .. if x == y then true else false
+   │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (x == y)
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:48:12
+   │
+48 │ local _ = -if x == y then false else true
+   │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (not (x == y))
+
+error[needless_boolean]: this if expression can be simplified to its condition
+   ┌─ needless_boolean.lua:49:12
+   │
+49 │ local _ = #if x == y then true else false
+   │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (x == y)
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:50:17
+   │
+50 │ local _ = a and if x == y then false else true
+   │                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: (not (x == y))
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:53:11
+   │
+53 │ local _ = if not (x == y) then false else true
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: x == y
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:54:11
+   │
+54 │ local _ = if not not x then false else true
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: not x
+
+error[needless_boolean]: this if expression can be simplified to the negation of its condition
+   ┌─ needless_boolean.lua:55:11
+   │
+55 │ local _ = if not (x == y and not z) then false else true
+   │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: x == y and not z
+

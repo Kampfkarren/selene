@@ -322,6 +322,7 @@ use_lints! {
 
     #[cfg(feature = "roblox")]
     {
+        needless_boolean: lints::needless_boolean::NeedlessBooleanLint,
         roblox_incorrect_color3_new_bounds: lints::roblox_incorrect_color3_new_bounds::Color3BoundsLint,
         roblox_incorrect_roact_usage: lints::roblox_incorrect_roact_usage::IncorrectRoactUsageLint,
         roblox_manual_fromscale_or_fromoffset: lints::roblox_manual_fromscale_or_fromoffset::ManualFromScaleOrFromOffsetLint,

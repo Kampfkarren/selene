@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Added
+- Added new [`needless_boolean` lint](https://kampfkarren.github.io/selene/lints/needless_boolean.html), which will warn when a Luau if expression such as `if x == y then true else false` can be simplified to its condition.
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added

@@ -30,6 +30,7 @@
   - [mixed_table](./lints/mixed_table.md)
   - [multiple_statements](./lints/multiple_statements.md)
   - [must_use](./lints/must_use.md)
+  - [needless_boolean](./lints/needless_boolean.md)
   - [parenthese_conditions](./lints/parenthese_conditions.md)
   - [restricted_module_paths](./lints/restricted_module_paths.md)
   - [roblox_incorrect_color3_new_bounds](./lints/roblox_incorrect_color3_new_bounds.md)
