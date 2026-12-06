@@ -293,6 +293,15 @@ mod tests {
     }
 
     #[test]
+    fn test_forward_global_reads() {
+        test_lint(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "forward_global_reads",
+        );
+    }
+
+    #[test]
     fn test_generic_for_shadowing() {
         test_lint(
             UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
