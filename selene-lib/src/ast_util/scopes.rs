@@ -657,9 +657,15 @@ impl ScopeVisitor {
         if self.find_variable(&name).is_none() {
             let id = self.define_name_full(&name, identifier, write_expr);
 
-            for (_, reference) in &mut self.scope_manager.references {
+            for (reference_id, reference) in &mut self.scope_manager.references {
                 if reference.read && reference.name == name && reference.resolved.is_none() {
                     reference.resolved = Some(id);
+
+                    // A function declaration is also recorded as a read for resolution,
+                    // but its own name is not a use for the unused-variable lint.
+                    if reference_id != latest_reference_id {
+                        self.scope_manager.variables[id].references.push(reference_id);
+                    }
                 }
             }
         }

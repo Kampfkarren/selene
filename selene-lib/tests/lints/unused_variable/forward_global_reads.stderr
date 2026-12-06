@@ -1,0 +1,6 @@
+error[unused_variable]: never_called is defined, but never used
+   ┌─ forward_global_reads.lua:12:10
+   │
+12 │ function never_called()
+   │          ^^^^^^^^^^^^
+
