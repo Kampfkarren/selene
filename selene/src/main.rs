@@ -82,6 +82,44 @@ pub fn error(text: &str) {
     writeln!(&mut stderr, "{text}").unwrap();
 }
 
+fn warning(text: &str) {
+    let mut stderr = StandardStream::stderr(get_color());
+    stderr
+        .set_color(ColorSpec::new().set_fg(Some(Color::Yellow)))
+        .unwrap();
+    write!(&mut stderr, "WARNING: ").unwrap();
+    stderr.reset().unwrap();
+    writeln!(&mut stderr, "{text}").unwrap();
+}
+
+fn parse_config(config_contents: &str) -> CheckerConfig<toml::value::Value> {
+    let lint_table_problems = validate_config::lint_table_problems(config_contents);
+
+    match toml::from_str(config_contents) {
+        Ok(config) => {
+            for (problem, _) in lint_table_problems {
+                warning(&format!("Config file problem: {problem}"));
+            }
+
+            config
+        }
+
+        Err(error) => {
+            match lint_table_problems.into_iter().find(|(problem, _)| {
+                matches!(
+                    problem,
+                    validate_config::ConfigError::TopLevelKeyInLints { .. }
+                )
+            }) {
+                Some((problem, _)) => error!("Config file not in correct format: {}", problem),
+                None => error!("Config file not in correct format: {}", error),
+            }
+
+            std::process::exit(1);
+        }
+    }
+}
+
 fn log_total(parse_errors: usize, lint_errors: usize, lint_warnings: usize) -> io::Result<()> {
     let lock = OPTIONS.read().unwrap();
     let opts = lock.as_ref().unwrap();
@@ -520,26 +558,14 @@ fn start(mut options: opts::Options) {
                     }
                 };
 
-                match toml::from_str(&config_contents) {
-                    Ok(config) => (
-                        config,
-                        Path::new(&config_file).parent().map(Path::to_path_buf),
-                    ),
-                    Err(error) => {
-                        error!("Config file not in correct format: {}", error);
-                        std::process::exit(1);
-                    }
-                }
+                (
+                    parse_config(&config_contents),
+                    Path::new(&config_file).parent().map(Path::to_path_buf),
+                )
             }
 
             None => match fs::read_to_string("selene.toml") {
-                Ok(config_contents) => match toml::from_str(&config_contents) {
-                    Ok(config) => (config, None),
-                    Err(error) => {
-                        error!("Config file not in correct format: {}", error);
-                        std::process::exit(1);
-                    }
-                },
+                Ok(config_contents) => (parse_config(&config_contents), None),
 
                 Err(_) => (CheckerConfig::default(), None),
             },

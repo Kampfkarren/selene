@@ -1,0 +1,6 @@
+error: `std` is under `[lints]`, so it's being read as a lint. move it above the `[lints]` header
+  ┌─ selene.toml:2:1
+  │
+2 │ std = "roblox"
+  │ ^^^^^^^^^^^^^^
+

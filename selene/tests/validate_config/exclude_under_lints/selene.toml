@@ -1,0 +1,5 @@
+std = "lua51"
+
+[lints]
+unused_variable = "allow"
+exclude = ["vendor/*"]
