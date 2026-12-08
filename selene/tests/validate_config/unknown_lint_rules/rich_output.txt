@@ -1,0 +1,6 @@
+error: unknown lint `unusd_variable`
+  ┌─ selene.toml:2:1
+  │
+2 │ unusd_variable = "warn"
+  │ ^^^^^^^^^^^^^^^^^^^^^^^
+

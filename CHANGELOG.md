@@ -2,6 +2,9 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Added
+- Unknown lint names under `[lints]` in `selene.toml` are now an error in `selene validate-config` and a warning when linting.
+- Top-level options like `std` or `exclude` written under `[lints]` now get an error saying to move them above the `[lints]` header, instead of a confusing parse error.
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added

@@ -1,26 +1,105 @@
 use std::{
     collections::HashMap,
+    fmt::Display,
     path::{Path, PathBuf},
 };
 
 use selene_lib::CheckerConfig;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::standard_library::StandardLibraryError;
 
 #[derive(Debug, Serialize)]
 pub struct InvalidConfigError {
-    #[serde(serialize_with = "serialize_standard_library_error_to_string")]
-    error: StandardLibraryError,
+    #[serde(serialize_with = "serialize_error_to_string")]
+    error: ConfigError,
     source: PathBuf,
     range: Option<ErrorRange>,
 }
 
-fn serialize_standard_library_error_to_string<S: serde::Serializer>(
-    error: &StandardLibraryError,
+fn serialize_error_to_string<S: serde::Serializer>(
+    error: &ConfigError,
     serializer: S,
 ) -> Result<S::Ok, S::Error> {
     serializer.collect_str(&error.to_string())
+}
+
+#[derive(Debug)]
+pub enum ConfigError {
+    StandardLibrary(StandardLibraryError),
+
+    UnknownLint { name: String },
+
+    TopLevelKeyInLints { name: String, header: &'static str },
+}
+
+impl Display for ConfigError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            ConfigError::StandardLibrary(error) => error.fmt(formatter),
+
+            ConfigError::UnknownLint { name } => write!(formatter, "unknown lint `{name}`"),
+
+            ConfigError::TopLevelKeyInLints { name, header } => write!(
+                formatter,
+                "`{name}` is under `[{header}]`, so it's being read as a lint. move it above the `[{header}]` header",
+            ),
+        }
+    }
+}
+
+impl From<StandardLibraryError> for ConfigError {
+    fn from(error: StandardLibraryError) -> Self {
+        ConfigError::StandardLibrary(error)
+    }
+}
+
+// TOML puts every key written after a `[lints]` header into that table, so one of these
+// showing up there was meant for the top level.
+const TOP_LEVEL_KEYS: &[&str] = &["config", "exclude", "roblox-std-source", "std"];
+
+#[derive(Deserialize)]
+struct SpannedLintsTable {
+    #[serde(default)]
+    lints: HashMap<toml::Spanned<String>, toml::Spanned<toml::Value>>,
+    #[serde(default)]
+    rules: HashMap<toml::Spanned<String>, toml::Spanned<toml::Value>>,
+}
+
+/// Every key under `[lints]` (or its `[rules]` alias) that isn't a lint, in file order.
+/// Reads the TOML loosely, so this also works on a config that fails to deserialize
+/// into a `CheckerConfig`.
+pub fn lint_table_problems(config_contents: &str) -> Vec<(ConfigError, ErrorRange)> {
+    let Ok(table) = toml::from_str::<SpannedLintsTable>(config_contents) else {
+        return Vec::new();
+    };
+
+    let mut problems = Vec::new();
+
+    for (header, entries) in [("lints", table.lints), ("rules", table.rules)] {
+        for (key, value) in entries {
+            let range = ErrorRange {
+                start: key.span().start,
+                end: value.span().end,
+            };
+
+            let name = key.into_inner();
+
+            if TOP_LEVEL_KEYS.contains(&name.as_str()) {
+                problems.push((ConfigError::TopLevelKeyInLints { name, header }, range));
+            } else if !lint_exists(&name) {
+                problems.push((ConfigError::UnknownLint { name }, range));
+            }
+        }
+    }
+
+    problems.sort_by_key(|(_, range)| range.start);
+    problems
+}
+
+fn lint_exists(name: &str) -> bool {
+    // Builds without the Roblox feature still accept Roblox configs.
+    selene_lib::lint_exists(name) || (cfg!(not(feature = "roblox")) && name.starts_with("roblox_"))
 }
 
 #[derive(Debug, Serialize)]
@@ -97,6 +176,23 @@ pub fn validate_config(
         Err(_) => config_path.to_path_buf(),
     };
 
+    let mut lint_table_problems = lint_table_problems(config_contents);
+
+    // A top-level key under `[lints]` usually also fails to deserialize, with an error
+    // like "wanted string or table" that doesn't point at the real mistake.
+    if let Some(index) = lint_table_problems
+        .iter()
+        .position(|(error, _)| matches!(error, ConfigError::TopLevelKeyInLints { .. }))
+    {
+        let (error, range) = lint_table_problems.swap_remove(index);
+
+        return Err(Box::new(InvalidConfigError {
+            error,
+            source: config_path.to_path_buf(),
+            range: Some(range),
+        }));
+    }
+
     let config = match toml::from_str::<CheckerConfig<toml::Value>>(config_contents) {
         Ok(config) => config,
         Err(error) => {
@@ -106,10 +202,21 @@ pub fn validate_config(
                 error: StandardLibraryError::Toml {
                     source: Box::new(error),
                     path: config_path.to_path_buf(),
-                },
+                }
+                .into(),
             }));
         }
     };
+
+    if !lint_table_problems.is_empty() {
+        let (error, range) = lint_table_problems.remove(0);
+
+        return Err(Box::new(InvalidConfigError {
+            error,
+            source: config_path.to_path_buf(),
+            range: Some(range),
+        }));
+    }
 
     let spanned_config = toml::from_str::<HashMap<toml::Spanned<String>, toml::Spanned<toml::Value>>>(config_contents).expect("we should always be able to deserialize into a table if we can deserialize into a CheckerConfig");
 
@@ -128,7 +235,7 @@ pub fn validate_config(
 
     match error {
         StandardLibraryError::BaseStd { .. } => Err(Box::new(InvalidConfigError {
-            error,
+            error: error.into(),
             source: config_path_absolute,
             range: std_range,
         })),
@@ -136,19 +243,19 @@ pub fn validate_config(
         StandardLibraryError::NotFound { .. } => Err(Box::new(InvalidConfigError {
             source: config_path_absolute,
             range: std_range,
-            error,
+            error: error.into(),
         })),
 
         StandardLibraryError::Io { ref path, .. } => Err(Box::new(InvalidConfigError {
             source: path.clone(),
             range: None,
-            error,
+            error: error.into(),
         })),
 
         StandardLibraryError::Roblox(..) => Err(Box::new(InvalidConfigError {
             source: config_path_absolute,
             range: std_range,
-            error,
+            error: error.into(),
         })),
 
         StandardLibraryError::Toml {
@@ -157,7 +264,7 @@ pub fn validate_config(
         } => Err(Box::new(InvalidConfigError {
             source: path.clone(),
             range: source.span().map(Into::into),
-            error,
+            error: error.into(),
         })),
 
         StandardLibraryError::Yml {
@@ -166,7 +273,7 @@ pub fn validate_config(
         } => Err(Box::new(InvalidConfigError {
             source: path.clone(),
             range: source.location().map(Into::into),
-            error,
+            error: error.into(),
         })),
     }
 }
