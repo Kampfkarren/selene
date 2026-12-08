@@ -1,0 +1,36 @@
+error[undefined_variable]: `nextItem` is not defined
+  ┌─ while_local.lua:1:20
+  │
+1 │ while local item = nextItem() do
+  │                    ^^^^^^^^
+
+error[undefined_variable]: `nextItem` is not defined
+  ┌─ while_local.lua:5:20
+  │
+5 │ while const item = nextItem() do
+  │                    ^^^^^^^^
+
+error[undefined_variable]: `item` is not defined
+  ┌─ while_local.lua:9:7
+  │
+9 │ print(item)
+  │       ^^^^
+
+error[undefined_variable]: `getValue` is not defined
+   ┌─ while_local.lua:11:26
+   │
+11 │ while local x: number? = getValue() do
+   │                          ^^^^^^^^
+
+error[undefined_variable]: `getNode` is not defined
+   ┌─ while_local.lua:20:20
+   │
+20 │ while local node = getNode(node) do
+   │                    ^^^^^^^
+
+error[undefined_variable]: `node` is not defined
+   ┌─ while_local.lua:20:28
+   │
+20 │ while local node = getNode(node) do
+   │                            ^^^^
+

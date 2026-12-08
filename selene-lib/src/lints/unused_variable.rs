@@ -245,6 +245,17 @@ mod tests {
         );
     }
 
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_while_local() {
+        test_lint_config(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "while_local",
+            TestUtilConfig::luau(),
+        );
+    }
+
     #[test]
     fn test_locals() {
         test_lint(

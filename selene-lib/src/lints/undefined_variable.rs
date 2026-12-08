@@ -97,6 +97,17 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "roblox")]
+    fn test_while_local() {
+        test_lint_config(
+            UndefinedVariableLint::new(()).unwrap(),
+            "undefined_variable",
+            "while_local",
+            TestUtilConfig::luau(),
+        );
+    }
+
+    #[test]
     fn test_function_overriding() {
         test_lint(
             UndefinedVariableLint::new(()).unwrap(),
