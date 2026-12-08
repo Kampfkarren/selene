@@ -569,6 +569,10 @@ globals:
     args:
       - type: number
       - type: function
+    deprecated:
+      message: "`delay` has been superseded by `task.delay`, which returns the scheduled thread instead of nothing"
+      replace:
+        - "task.delay(%...)"
   elapsedTime:
     args: []
   require:
@@ -626,6 +630,10 @@ globals:
   spawn:
     args:
       - type: function
+    deprecated:
+      message: "`spawn` has been superseded by `task.defer`, which also runs the function later. use `task.spawn` if it should run right away. unlike `spawn`, neither passes the elapsed and game time to the function"
+      replace:
+        - "task.defer(%...)"
   task.cancel:
     args:
       - type:
@@ -679,6 +687,10 @@ globals:
     args:
       - required: false
         type: number
+    deprecated:
+      message: "`wait` has been superseded by `task.wait`, which only returns the time waited and not the game time as a second value"
+      replace:
+        - "task.wait(%...)"
   warn:
     args:
       - type: any
