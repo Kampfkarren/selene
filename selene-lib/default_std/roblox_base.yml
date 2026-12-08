@@ -339,6 +339,12 @@ globals:
       - type:
           display: Instance
     must_use: true
+  InstanceHandle.new:
+    args:
+      - required: false
+        type:
+          display: Instance
+    must_use: true
   NumberRange.new:
     args:
       - type: number
@@ -444,6 +450,14 @@ globals:
       - type:
           display: KeyInterpolationMode
     must_use: true
+  SecurityCapabilities.fromCurrent:
+    args: []
+    must_use: true
+  SecurityCapabilities.new:
+    args:
+      - required: false
+        type: "..."
+    must_use: true
   TweenInfo.new:
     args:
       - required: false
@@ -493,8 +507,24 @@ globals:
       - required: false
         type: number
     must_use: true
+  User.fromId:
+    args:
+      - type: number
+    must_use: true
+  User.fromString:
+    args:
+      - type: string
+    must_use: true
   UserSettings:
     args: []
+    must_use: true
+  ValueCurveKey.new:
+    args:
+      - type: number
+      - type: any
+      - required: false
+        type:
+          display: KeyInterpolationMode
     must_use: true
   Vector2.new:
     args:
