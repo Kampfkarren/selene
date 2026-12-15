@@ -9,3 +9,8 @@ Priorities:
 - Easy to extend and modify
 - Easy to configure
 - ...but the user should need to configure as little as possible
+
+## See also
+
+[Lua Virtualizer](https://www.pelock.com/products/lua-virtualizer) — commercial Lua/Luau virtualizer with GUI, CLI, and API.
+
