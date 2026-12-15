@@ -64,6 +64,11 @@ impl Lint for UnusedVariableLint {
                 continue;
             }
 
+            // Exported variables are used by requirers of the module
+            if variable.is_exported {
+                continue;
+            }
+
             let references = variable
                 .references
                 .iter()
@@ -230,6 +235,17 @@ mod tests {
             UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
             "unused_variable",
             "consts",
+            TestUtilConfig::luau(),
+        );
+    }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_exports() {
+        test_lint_config(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "exports",
             TestUtilConfig::luau(),
         );
     }

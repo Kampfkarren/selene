@@ -1,0 +1,22 @@
+error[manual_table_clone]: manual implementation of table.clone
+  ┌─ exports.lua:1:1
+  │  
+1 │ ╭ export local cloned = {}
+2 │ │ for key, value in pairs(stuff) do
+3 │ │     cloned[key] = value
+4 │ │ end
+  │ ╰───^
+  │  
+  = try `local cloned = table.clone(stuff)`
+
+error[manual_table_clone]: manual implementation of table.clone
+  ┌─ exports.lua:6:1
+  │  
+6 │ ╭ export const clonedConst = {}
+7 │ │ for key, value in pairs(stuff) do
+8 │ │     clonedConst[key] = value
+9 │ │ end
+  │ ╰───^
+  │  
+  = try `local clonedConst = table.clone(stuff)`
+

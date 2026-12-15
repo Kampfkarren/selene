@@ -1,0 +1,6 @@
+error[high_cyclomatic_complexity]: cyclomatic complexity is too high (3 > 1)
+  ┌─ exports.lua:1:1
+  │
+1 │ export function complex(x)
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^
+

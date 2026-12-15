@@ -450,4 +450,15 @@ mod tests {
             },
         )
     }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_exports() {
+        test_lint_config(
+            ManualTableCloneLint::new(()).unwrap(),
+            "manual_table_clone",
+            "exports",
+            TestUtilConfig::luau(),
+        )
+    }
 }

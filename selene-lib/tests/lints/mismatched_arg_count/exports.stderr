@@ -1,0 +1,33 @@
+error[mismatched_arg_count]: this function takes 2 arguments but 3 arguments were supplied
+  ┌─ exports.lua:4:1
+  │
+1 │ export function exportedFunction(a, b) end
+  │                 ---------------- note: function defined here
+  ·
+4 │ exportedFunction(1, 2, 3)
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected 2 arguments
+
+error[mismatched_arg_count]: this function takes 1 argument but 2 arguments were supplied
+  ┌─ exports.lua:9:1
+  │
+6 │ export local exportedLocal = function(a) end
+  │ --------------------------------------------
+  │ │            │
+  │ │            note: function defined here
+  │ note: function defined here
+  ·
+9 │ exportedLocal(1, 2)
+  │ ^^^^^^^^^^^^^^^^^^^ expected 1 argument
+
+error[mismatched_arg_count]: this function takes 1 argument but 2 arguments were supplied
+   ┌─ exports.lua:13:1
+   │
+11 │ local nonExportedLocal = function(a) end
+   │ ----------------------------------------
+   │ │     │
+   │ │     note: function defined here
+   │ note: function defined here
+12 │ 
+13 │ nonExportedLocal(1, 2)
+   │ ^^^^^^^^^^^^^^^^^^^^^^ expected 1 argument
+

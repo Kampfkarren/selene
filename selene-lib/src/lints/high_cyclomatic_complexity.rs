@@ -382,6 +382,25 @@ fn count_block_complexity(block: &ast::Block, starting_complexity: u16) -> u16 {
                 // doesn't contain branch points in type declarations
             }
 
+            #[cfg(feature = "roblox")]
+            ast::Stmt::ExportedLocalAssignment(exported) => {
+                for expression in exported.local_assignment().expressions() {
+                    complexity = count_expression_complexity(expression, complexity);
+                }
+            }
+
+            #[cfg(feature = "roblox")]
+            ast::Stmt::ExportedConstAssignment(exported) => {
+                for expression in exported.const_assignment().expressions() {
+                    complexity = count_expression_complexity(expression, complexity);
+                }
+            }
+
+            #[cfg(feature = "roblox")]
+            ast::Stmt::ExportedFunction(_) => {
+                // visit_exported_function tracks this
+            }
+
             _ => {}
         }
     }
@@ -403,6 +422,20 @@ impl Visitor for HighCyclomaticComplexityVisitor {
                 (
                     range(local_function.function_token()).0,
                     range(local_function.body().parameters_parentheses()).1,
+                ),
+                complexity,
+            ));
+        }
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_exported_function(&mut self, exported_function: &ast::luau::ExportedFunction) {
+        let complexity = count_block_complexity(exported_function.body().block(), 1);
+        if complexity > self.config.maximum_complexity {
+            self.positions.push((
+                (
+                    range(exported_function.export_token()).0,
+                    range(exported_function.body().parameters_parentheses()).1,
                 ),
                 complexity,
             ));
@@ -476,6 +509,20 @@ mod tests {
             .unwrap(),
             "high_cyclomatic_complexity",
             "lua51_basic_complexity",
+        );
+    }
+
+    #[test]
+    #[cfg(feature = "roblox")]
+    fn test_exports() {
+        test_lint_config(
+            HighCyclomaticComplexityLint::new(HighCyclomaticComplexityConfig {
+                maximum_complexity: 1,
+            })
+            .unwrap(),
+            "high_cyclomatic_complexity",
+            "exports",
+            TestUtilConfig::luau(),
         );
     }
 }

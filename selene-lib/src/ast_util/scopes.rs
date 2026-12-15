@@ -11,7 +11,10 @@ use full_moon::{
 };
 
 #[cfg(feature = "roblox")]
-use full_moon::ast::luau::{ConditionBinding, ConstAssignment, ConstFunction};
+use full_moon::ast::luau::{
+    ConditionBinding, ConstAssignment, ConstFunction, ExportedConstAssignment, ExportedFunction,
+    ExportedLocalAssignment,
+};
 use id_arena::{Arena, Id};
 
 use crate::ast_util::extract_static_token;
@@ -147,6 +150,7 @@ pub struct Variable {
     pub references: Vec<Id<Reference>>,
     pub shadowed: Option<Id<Variable>>,
     pub is_self: bool,
+    pub is_exported: bool,
     pub value: Option<AssignedValue>,
 }
 
@@ -173,6 +177,9 @@ struct ScopeVisitor {
     else_blocks: HashSet<Range>,
 
     if_expression_binding_scopes: HashMap<Range, Id<Scope>>,
+
+    // range of the whole `export local`/`export const` statement
+    exported_identifiers: HashMap<Range, Range>,
 }
 
 #[derive(Debug)]
@@ -298,6 +305,7 @@ impl ScopeVisitor {
 
                 else_blocks: HashSet::new(),
                 if_expression_binding_scopes: HashMap::new(),
+                exported_identifiers: HashMap::new(),
             };
 
             output.visit_ast(ast);
@@ -613,9 +621,15 @@ impl ScopeVisitor {
     ) -> Id<Variable> {
         let shadowed = self.find_variable(name).map(|(var, _)| var);
 
+        let (is_exported, definition_range) = match self.exported_identifiers.get(&range) {
+            Some(&export_range) => (true, export_range),
+            None => (variable.is_exported, definition_range),
+        };
+
         let id = self.scope_manager.variables.alloc(Variable {
             name: name.to_owned(),
             shadowed,
+            is_exported,
             ..variable
         });
 
@@ -1160,6 +1174,43 @@ impl Visitor for ScopeVisitor {
 
     #[cfg(feature = "roblox")]
     fn visit_const_function_end(&mut self, _: &ConstFunction) {
+        self.close_scope();
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_exported_local_assignment(&mut self, exported: &ExportedLocalAssignment) {
+        for name_token in exported.local_assignment().names() {
+            self.exported_identifiers
+                .insert(range(name_token), range(exported));
+        }
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_exported_const_assignment(&mut self, exported: &ExportedConstAssignment) {
+        for name_token in exported.const_assignment().names() {
+            self.exported_identifiers
+                .insert(range(name_token), range(exported));
+        }
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_exported_function(&mut self, exported_function: &ExportedFunction) {
+        let name = exported_function.name();
+
+        self.define_name_full_with_variable(
+            &name.token().to_string(),
+            range(name),
+            range(name),
+            Variable {
+                is_exported: true,
+                ..Variable::default()
+            },
+        );
+        self.open_scope(exported_function.body());
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_exported_function_end(&mut self, _: &ExportedFunction) {
         self.close_scope();
     }
 
