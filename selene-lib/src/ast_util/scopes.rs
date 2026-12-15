@@ -178,7 +178,7 @@ struct ScopeVisitor {
 
     if_expression_binding_scopes: HashMap<Range, Id<Scope>>,
 
-    // Name range -> range of the whole `export local`/`export const` statement
+    // range of the whole `export local`/`export const` statement
     exported_identifiers: HashMap<Range, Range>,
 }
 
@@ -621,7 +621,6 @@ impl ScopeVisitor {
     ) -> Id<Variable> {
         let shadowed = self.find_variable(name).map(|(var, _)| var);
 
-        // `export local`/`export const` names are defined by their inner assignment
         let (is_exported, definition_range) = match self.exported_identifiers.get(&range) {
             Some(&export_range) => (true, export_range),
             None => (variable.is_exported, definition_range),
@@ -1178,7 +1177,6 @@ impl Visitor for ScopeVisitor {
         self.close_scope();
     }
 
-    // visit_local_assignment defines the names
     #[cfg(feature = "roblox")]
     fn visit_exported_local_assignment(&mut self, exported: &ExportedLocalAssignment) {
         for name_token in exported.local_assignment().names() {
@@ -1187,7 +1185,6 @@ impl Visitor for ScopeVisitor {
         }
     }
 
-    // visit_const_assignment defines the names
     #[cfg(feature = "roblox")]
     fn visit_exported_const_assignment(&mut self, exported: &ExportedConstAssignment) {
         for name_token in exported.const_assignment().names() {
