@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Fixed
+- `unused_variable` no longer counts a local function as used when it only refers to itself, such as a recursive function that is never called.
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added

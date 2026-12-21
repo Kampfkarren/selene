@@ -148,6 +148,9 @@ pub struct Variable {
     pub shadowed: Option<Id<Variable>>,
     pub is_self: bool,
     pub value: Option<AssignedValue>,
+    /// For `local function` declarations, the range of the function's body.
+    /// References inside it are the function referring to itself.
+    pub function_body: Option<Range>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -1144,7 +1147,16 @@ impl Visitor for ScopeVisitor {
     }
 
     fn visit_local_function(&mut self, local_function: &ast::LocalFunction) {
-        self.define_name(local_function.name(), range(local_function.name()));
+        let name = local_function.name();
+        self.define_name_full_with_variable(
+            &name.token().to_string(),
+            range(name),
+            range(name),
+            Variable {
+                function_body: Some(range(local_function.body())),
+                ..Variable::default()
+            },
+        );
         self.open_scope(local_function.body());
     }
 
