@@ -186,6 +186,9 @@ pub enum VariableInScope {
 pub enum ReferenceWrite {
     Assign,
     Extend,
+    /// A compound assignment such as `x += 1`, which reads `x` only to write
+    /// back to it.
+    CompoundAssign,
 }
 
 fn create_scope<N: Node>(node: N) -> Option<Scope> {
@@ -981,8 +984,34 @@ impl Visitor for ScopeVisitor {
     }
     #[cfg(feature = "roblox")]
     fn visit_compound_assignment(&mut self, compound_assignment: &ast::CompoundAssignment) {
-        self.read_var(compound_assignment.lhs());
-        self.read_expression(compound_assignment.rhs());
+        let lhs = compound_assignment.lhs();
+        let rhs = compound_assignment.rhs();
+
+        self.read_var(lhs);
+        self.read_expression(rhs);
+
+        // Also record the write, so that a variable that is only ever updated
+        // with `x += 1` (or `x.y += 1` on a static table) isn't counted as used.
+        #[cfg_attr(
+            feature = "force_exhaustive_checks",
+            deny(non_exhaustive_omitted_patterns)
+        )]
+        match lhs {
+            ast::Var::Name(name) => {
+                self.write_name_with(name, Some(range(rhs)), ReferenceWrite::CompoundAssign);
+            }
+
+            ast::Var::Expression(var_expr) => {
+                if let ast::Prefix::Name(name) = var_expr.prefix() {
+                    if var_expr.suffixes().next().is_some() {
+                        self.read_name(name);
+                        self.write_name(name, Some(range(rhs)));
+                    }
+                }
+            }
+
+            _ => {}
+        }
     }
 
     fn visit_do(&mut self, do_block: &ast::Do) {

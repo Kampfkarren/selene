@@ -1,5 +1,5 @@
 use crate::{
-    ast_util::scopes::AssignedValue,
+    ast_util::scopes::{AssignedValue, ReferenceWrite},
     standard_library::{Field, FieldKind, Observes},
 };
 
@@ -89,7 +89,9 @@ impl Lint for UnusedVariableLint {
                             }
                         }
 
-                        if !reference.read {
+                        if !reference.read
+                            || reference.write == Some(ReferenceWrite::CompoundAssign)
+                        {
                             return AnalyzedReference::PlainWrite;
                         }
                     }
@@ -224,6 +226,17 @@ mod tests {
     }
 
     #[cfg(feature = "roblox")]
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_compound_assignment() {
+        test_lint_config(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "compound_assignment",
+            TestUtilConfig::luau(),
+        );
+    }
+
     #[test]
     fn test_consts() {
         test_lint_config(
