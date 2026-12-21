@@ -19,6 +19,9 @@ pub mod standard_library;
 mod text;
 
 #[cfg(test)]
+mod test_docs;
+
+#[cfg(test)]
 mod test_util;
 
 #[cfg(test)]
