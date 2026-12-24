@@ -927,4 +927,18 @@ mod tests {
             TestUtilConfig::luau(),
         );
     }
+
+    #[cfg(feature = "roblox")]
+    #[test]
+    fn test_roblox_constants() {
+        test_lint_config(
+            StandardLibraryLint::new(()).unwrap(),
+            "standard_library",
+            "roblox_constants",
+            TestUtilConfig {
+                standard_library: StandardLibrary::roblox_base(),
+                ..Default::default()
+            },
+        );
+    }
 }
