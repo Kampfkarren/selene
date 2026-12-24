@@ -113,7 +113,7 @@ globals:
           display: Vector3
     must_use: true
   CFrame.identity:
-    property: read-only
+    struct: CFrame
   CFrame.lookAlong:
     args:
       - type:
@@ -504,13 +504,13 @@ globals:
         type: number
     must_use: true
   Vector2.one:
-    property: read-only
+    struct: Vector2
   Vector2.xAxis:
-    property: read-only
+    struct: Vector2
   Vector2.yAxis:
-    property: read-only
+    struct: Vector2
   Vector2.zero:
-    property: read-only
+    struct: Vector2
   Vector2int16.new:
     args:
       - required: false
@@ -702,6 +702,98 @@ globals:
   Content.none:
     property: read-only
 structs:
+  CFrame:
+    X:
+      property: read-only
+    Y:
+      property: read-only
+    Z:
+      property: read-only
+    Rotation:
+      struct: CFrame
+    Position:
+      any: true
+    LookVector:
+      any: true
+    RightVector:
+      any: true
+    UpVector:
+      any: true
+    XVector:
+      any: true
+    YVector:
+      any: true
+    ZVector:
+      any: true
+    AngleBetween:
+      args:
+        - type:
+            display: CFrame
+      method: true
+    FuzzyEq:
+      args:
+        - type:
+            display: CFrame
+        - required: false
+          type: number
+      method: true
+    GetComponents:
+      args: []
+      method: true
+    Inverse:
+      args: []
+      method: true
+    Lerp:
+      args:
+        - type:
+            display: CFrame
+        - type: number
+      method: true
+    Orthonormalize:
+      args: []
+      method: true
+    PointToObjectSpace:
+      args:
+        - type: "..."
+      method: true
+    PointToWorldSpace:
+      args:
+        - type: "..."
+      method: true
+    ToAxisAngle:
+      args: []
+      method: true
+    ToEulerAngles:
+      args:
+        - required: false
+          type:
+            display: RotationOrder
+      method: true
+    ToEulerAnglesXYZ:
+      args: []
+      method: true
+    ToEulerAnglesYXZ:
+      args: []
+      method: true
+    ToObjectSpace:
+      args:
+        - type: "..."
+      method: true
+    ToOrientation:
+      args: []
+      method: true
+    ToWorldSpace:
+      args:
+        - type: "..."
+      method: true
+    VectorToObjectSpace:
+      args:
+        - type: "..."
+      method: true
+    VectorToWorldSpace:
+      args:
+        - type: "..."
+      method: true
   EnumItem:
     Name:
       property: read-only
@@ -744,3 +836,62 @@ structs:
   Instance:
     "*":
       any: true
+  Vector2:
+    X:
+      property: read-only
+    Y:
+      property: read-only
+    Magnitude:
+      property: read-only
+    Unit:
+      struct: Vector2
+    Abs:
+      args: []
+      method: true
+    Angle:
+      args:
+        - type:
+            display: Vector2
+        - required: false
+          type: bool
+      method: true
+    Ceil:
+      args: []
+      method: true
+    Cross:
+      args:
+        - type:
+            display: Vector2
+      method: true
+    Dot:
+      args:
+        - type:
+            display: Vector2
+      method: true
+    Floor:
+      args: []
+      method: true
+    FuzzyEq:
+      args:
+        - type:
+            display: Vector2
+        - required: false
+          type: number
+      method: true
+    Lerp:
+      args:
+        - type:
+            display: Vector2
+        - type: number
+      method: true
+    Max:
+      args:
+        - type: "..."
+      method: true
+    Min:
+      args:
+        - type: "..."
+      method: true
+    Sign:
+      args: []
+      method: true
