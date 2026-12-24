@@ -1,0 +1,38 @@
+error[incorrect_standard_library_use]: standard library global `CFrame.identity` does not contain the field `NotAMethod`
+   ┌─ roblox_constants.lua:11:7
+   │
+11 │ print(CFrame.identity:NotAMethod())
+   │       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[incorrect_standard_library_use]: standard library function `CFrame.identity.Inverse` is a method
+   ┌─ roblox_constants.lua:12:7
+   │
+12 │ print(CFrame.identity.Inverse())
+   │       ^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: CFrame.identity:Inverse(...)
+
+error[incorrect_standard_library_use]: standard library global `CFrame.identity.X` is not writable
+   ┌─ roblox_constants.lua:13:1
+   │
+13 │ CFrame.identity.X = 1
+   │ ^^^^^^^^^^^^^^^^^
+
+error[incorrect_standard_library_use]: standard library global `Vector2.one` does not contain the field `NotAMethod`
+   ┌─ roblox_constants.lua:14:7
+   │
+14 │ print(Vector2.one:NotAMethod())
+   │       ^^^^^^^^^^^^^^^^^^^^^^
+
+error[incorrect_standard_library_use]: standard library function `Vector2.one.Dot` requires 1 parameters, 0 passed
+   ┌─ roblox_constants.lua:15:7
+   │
+15 │ print(Vector2.one:Dot())
+   │       ^^^^^^^^^^^^^^^^^
+
+error[incorrect_standard_library_use]: standard library global `Vector2.one` is not writable
+   ┌─ roblox_constants.lua:16:1
+   │
+16 │ Vector2.one = Vector2.new()
+   │ ^^^^^^^^^^^
+
