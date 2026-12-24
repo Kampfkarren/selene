@@ -1,0 +1,32 @@
+error[incorrect_standard_library_use]: standard library global `io.stderr` does not contain the field `writ`
+   ┌─ file_handles.lua:22:1
+   │
+22 │ io.stderr:writ("hello\n")
+   │ ^^^^^^^^^^^^^^
+
+error[incorrect_standard_library_use]: standard library function `io.stderr.write` is a method
+   ┌─ file_handles.lua:23:1
+   │
+23 │ io.stderr.write("hello\n")
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: io.stderr:write(...)
+
+error[incorrect_standard_library_use]: use of standard_library function `io.stdout.setvbuf` is incorrect
+   ┌─ file_handles.lua:24:19
+   │
+24 │ io.stdout:setvbuf("none")
+   │                   ^^^^^^ expected `"no", "full", "line"`, received `string`
+
+error[incorrect_standard_library_use]: use of standard_library function `io.stdout.seek` is incorrect
+   ┌─ file_handles.lua:25:16
+   │
+25 │ io.stdout:seek(0)
+   │                ^ expected `"set", "cur", "end"`, received `number`
+
+error[incorrect_standard_library_use]: standard library global `io.stdout` is not writable
+   ┌─ file_handles.lua:26:1
+   │
+26 │ io.stdout = nil
+   │ ^^^^^^^^^
+

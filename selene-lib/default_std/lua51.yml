@@ -199,11 +199,11 @@ globals:
     args:
       - type: "..."
   io.stderr:
-    property: read-only
+    struct: File
   io.stdin:
-    property: read-only
+    struct: File
   io.stdout:
-    property: read-only
+    struct: File
   io.tmpfile:
     args: []
   io.type:
@@ -644,3 +644,44 @@ globals:
       - type: function
       - required: false
         type: "..."
+structs:
+  File:
+    close:
+      method: true
+      args: []
+    flush:
+      method: true
+      args: []
+    lines:
+      method: true
+      args:
+        - required: false
+          type: "..."
+    read:
+      method: true
+      args:
+        - required: false
+          type: "..."
+    seek:
+      method: true
+      args:
+        - required: false
+          type:
+            - set
+            - cur
+            - end
+        - required: false
+          type: number
+    setvbuf:
+      method: true
+      args:
+        - type:
+            - "no"
+            - full
+            - line
+        - required: false
+          type: number
+    write:
+      method: true
+      args:
+        - type: "..."

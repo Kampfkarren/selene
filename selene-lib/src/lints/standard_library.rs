@@ -783,6 +783,15 @@ mod tests {
     }
 
     #[test]
+    fn test_file_handles() {
+        test_lint(
+            StandardLibraryLint::new(()).unwrap(),
+            "standard_library",
+            "file_handles",
+        );
+    }
+
+    #[test]
     fn test_lua52() {
         test_lint_config(
             StandardLibraryLint::new(()).unwrap(),
