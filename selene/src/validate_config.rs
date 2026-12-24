@@ -133,6 +133,12 @@ pub fn validate_config(
             range: std_range,
         })),
 
+        StandardLibraryError::CircularBase { .. } => Err(Box::new(InvalidConfigError {
+            error,
+            source: config_path_absolute,
+            range: std_range,
+        })),
+
         StandardLibraryError::NotFound { .. } => Err(Box::new(InvalidConfigError {
             source: config_path_absolute,
             range: std_range,

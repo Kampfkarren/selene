@@ -1,0 +1,6 @@
+error: standard library has a circular `base`: `std` -> `std`
+  ┌─ selene.toml:1:1
+  │
+1 │ std = "std"
+  │ ^^^^^^^^^^^
+

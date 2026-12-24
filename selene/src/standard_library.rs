@@ -15,6 +15,10 @@ pub enum StandardLibraryError {
         name: String,
     },
 
+    CircularBase {
+        chain: Vec<String>,
+    },
+
     Io {
         source: std::io::Error,
         path: PathBuf,
@@ -44,6 +48,18 @@ impl Display for StandardLibraryError {
                 write!(
                     formatter,
                     "failed to collect base standard library `{name}`",
+                )
+            }
+
+            StandardLibraryError::CircularBase { chain } => {
+                write!(
+                    formatter,
+                    "standard library has a circular `base`: {}",
+                    chain
+                        .iter()
+                        .map(|name| format!("`{name}`"))
+                        .collect::<Vec<_>>()
+                        .join(" -> "),
                 )
             }
 
@@ -92,22 +108,42 @@ pub fn collect_standard_library<V>(
     directory: &Path,
     config_directory: &Option<PathBuf>,
 ) -> Result<Option<StandardLibrary>, StandardLibraryError> {
+    collect_with_base_chain(
+        config,
+        standard_library_name,
+        directory,
+        config_directory,
+        &mut Vec::new(),
+    )
+}
+
+// `base_chain` holds the libraries whose `base` is currently being resolved.
+// It is a stack rather than a set of everything seen, since it is valid for
+// several libraries to share the same base.
+fn collect_with_base_chain<V>(
+    config: &CheckerConfig<V>,
+    standard_library_name: &str,
+    directory: &Path,
+    config_directory: &Option<PathBuf>,
+    base_chain: &mut Vec<String>,
+) -> Result<Option<StandardLibrary>, StandardLibraryError> {
     let mut standard_library: Option<StandardLibrary> = None;
 
     for segment in standard_library_name.split('+') {
-        let segment_library = match from_name(config, segment, directory, config_directory)? {
-            Some(segment_library) => segment_library,
-            None => {
-                if cfg!(feature = "roblox") && segment == "roblox" {
-                    collect_roblox_standard_library(config, directory)
-                        .map_err(StandardLibraryError::Roblox)?
-                } else {
-                    return Err(StandardLibraryError::NotFound {
-                        name: segment.to_owned(),
-                    });
+        let segment_library =
+            match from_name(config, segment, directory, config_directory, base_chain)? {
+                Some(segment_library) => segment_library,
+                None => {
+                    if cfg!(feature = "roblox") && segment == "roblox" {
+                        collect_roblox_standard_library(config, directory)
+                            .map_err(StandardLibraryError::Roblox)?
+                    } else {
+                        return Err(StandardLibraryError::NotFound {
+                            name: segment.to_owned(),
+                        });
+                    }
                 }
-            }
-        };
+            };
 
         match standard_library.as_mut() {
             Some(standard_library) => {
@@ -144,7 +180,17 @@ fn from_name<V>(
     standard_library_name: &str,
     directory: &Path,
     config_directory: &Option<PathBuf>,
+    base_chain: &mut Vec<String>,
 ) -> Result<Option<StandardLibrary>, StandardLibraryError> {
+    if let Some(start) = base_chain
+        .iter()
+        .position(|name| name == standard_library_name)
+    {
+        let mut chain = base_chain[start..].to_vec();
+        chain.push(standard_library_name.to_owned());
+        return Err(StandardLibraryError::CircularBase { chain });
+    }
+
     let mut library: Option<StandardLibrary> = None;
 
     let mut directories = vec![directory];
@@ -197,12 +243,25 @@ fn from_name<V>(
     match library {
         Some(mut library) => {
             if let Some(base_name) = &library.base {
-                if let Some(base) =
-                    collect_standard_library(config, base_name, directory, config_directory)
-                        .map_err(|_| StandardLibraryError::BaseStd {
-                            name: base_name.clone(),
-                        })?
-                {
+                base_chain.push(standard_library_name.to_owned());
+
+                let base = collect_with_base_chain(
+                    config,
+                    base_name,
+                    directory,
+                    config_directory,
+                    base_chain,
+                )
+                .map_err(|error| match error {
+                    StandardLibraryError::CircularBase { .. } => error,
+                    _ => StandardLibraryError::BaseStd {
+                        name: base_name.clone(),
+                    },
+                })?;
+
+                base_chain.pop();
+
+                if let Some(base) = base {
                     library.extend(base);
                 }
             }
@@ -210,5 +269,50 @@ fn from_name<V>(
             Ok(Some(library))
         }
         None => Ok(StandardLibrary::from_name(standard_library_name)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn collect(name: &str) -> Result<Option<StandardLibrary>, StandardLibraryError> {
+        collect_standard_library(
+            &CheckerConfig::<toml::Value>::default(),
+            name,
+            Path::new("./tests/standard_library_base"),
+            &None,
+        )
+    }
+
+    fn circular_chain(name: &str) -> Vec<String> {
+        match collect(name) {
+            Err(StandardLibraryError::CircularBase { chain }) => chain,
+            other => panic!("expected a circular base error, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn circular_base_is_an_error() {
+        assert_eq!(circular_chain("itself"), ["itself", "itself"]);
+        assert_eq!(
+            circular_chain("mutual_a"),
+            ["mutual_a", "mutual_b", "mutual_a"]
+        );
+        assert_eq!(
+            circular_chain("enters_cycle"),
+            ["mutual_a", "mutual_b", "mutual_a"]
+        );
+        // A local file shadows the built in library of the same name
+        assert_eq!(circular_chain("lua52"), ["lua52", "lua52"]);
+    }
+
+    #[test]
+    fn shared_base_is_not_circular() {
+        let library = collect("shared_a+shared_b").unwrap().unwrap();
+
+        for global in ["from_a", "from_b", "print"] {
+            assert!(library.globals.contains_key(global), "missing {global}");
+        }
     }
 }
