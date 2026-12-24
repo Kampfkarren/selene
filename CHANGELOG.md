@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Fixed
+- Fixed false `incorrect_standard_library_use` errors when using members of `CFrame.identity`, `Vector2.zero`, `Vector2.one`, `Vector2.xAxis`, and `Vector2.yAxis`.
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added
