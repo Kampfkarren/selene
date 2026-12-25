@@ -17,3 +17,22 @@ cargo install --branch main --git https://github.com/Kampfkarren/selene selene
 
 ### Disabling Roblox features
 selene is built with Roblox specific lints by default. If you don't want these, then pass `--no-default-features` to the `cargo install` command.
+
+### Package managers
+selene is also available from the following package managers. These packages are maintained by their respective communities, so a new release may take some time to show up.
+
+**macOS and Linux, with [Homebrew](https://formulae.brew.sh/formula/selene)**
+```
+brew install selene
+```
+
+**Arch Linux, from the [extra repository](https://archlinux.org/packages/extra/x86_64/selene/)**
+```
+sudo pacman -S selene
+```
+
+**Windows, with [Scoop](https://scoop.sh/) from the `extras` bucket**
+```
+scoop bucket add extras
+scoop install selene
+```
