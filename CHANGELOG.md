@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Fixed
+- `io.stderr`, `io.stdin` and `io.stdout` now have file methods such as `write` and `read`. [(#695)](https://github.com/Kampfkarren/selene/issues/695)
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added
