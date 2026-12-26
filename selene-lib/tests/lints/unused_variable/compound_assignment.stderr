@@ -1,0 +1,38 @@
+error[unused_variable]: onlyUpdated is defined, but never used
+  ┌─ compound_assignment.lua:1:10
+  │
+1 │ function onlyUpdated(x)
+  │          ^^^^^^^^^^^
+
+error[unused_variable]: x is assigned a value, but never used
+  ┌─ compound_assignment.lua:1:22
+  │
+1 │ function onlyUpdated(x)
+  │                      ^
+
+error[unused_variable]: updatedThenRead is defined, but never used
+  ┌─ compound_assignment.lua:5:10
+  │
+5 │ function updatedThenRead(x)
+  │          ^^^^^^^^^^^^^^^
+
+error[unused_variable]: updatesField is defined, but never used
+   ┌─ compound_assignment.lua:10:10
+   │
+10 │ function updatesField(x)
+   │          ^^^^^^^^^^^^
+
+error[unused_variable]: count is assigned a value, but never used
+   ┌─ compound_assignment.lua:14:7
+   │
+14 │ local count = 0
+   │       ^^^^^
+
+error[unused_variable]: static is assigned a value, but never used
+   ┌─ compound_assignment.lua:21:7
+   │
+21 │ local static = {}
+   │       ^^^^^^
+22 │ static.y += 1
+   │ ------ `static` is only getting written to
+
