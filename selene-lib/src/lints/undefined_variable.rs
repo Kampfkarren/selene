@@ -31,6 +31,13 @@ impl Lint for UndefinedVariableLint {
         let mut diagnostics = Vec::new();
 
         for (_, reference) in &ast_context.scope_manager.references {
+            #[cfg(feature = "roblox")]
+            if reference.name == "types"
+                && ast_context.scope_manager.scopes[reference.scope_id].in_type_function
+            {
+                continue;
+            }
+
             if reference.resolved.is_none()
                 && reference.read
                 && !read.contains(&reference.identifier)
@@ -71,6 +78,17 @@ mod tests {
             UndefinedVariableLint::new(()).unwrap(),
             "undefined_variable",
             "basic",
+        );
+    }
+
+    #[test]
+    #[cfg(feature = "roblox")]
+    fn test_type_function_library() {
+        test_lint_config(
+            UndefinedVariableLint::new(()).unwrap(),
+            "undefined_variable",
+            "type_function_library",
+            TestUtilConfig::luau(),
         );
     }
 

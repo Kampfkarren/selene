@@ -1,0 +1,6 @@
+error[undefined_variable]: `types` is not defined
+   ┌─ type_function_library.lua:12:7
+   │
+12 │ print(types)
+   │       ^^^^^
+
