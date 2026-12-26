@@ -68,7 +68,14 @@ impl Lint for UnusedVariableLint {
                 .references
                 .iter()
                 .copied()
-                .map(|id| &ast_context.scope_manager.references[id]);
+                .map(|id| &ast_context.scope_manager.references[id])
+                // A local function calling itself doesn't make it used.
+                .filter(|reference| match variable.function_body {
+                    Some((start, end)) => {
+                        reference.identifier.0 < start || reference.identifier.1 > end
+                    }
+                    None => true,
+                });
 
             // We need to make sure that references that are marked as "read" aren't only being read in an "observes: write" context.
             let analyzed_references = references
@@ -374,6 +381,15 @@ mod tests {
             UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
             "unused_variable",
             "self_ignored",
+        );
+    }
+
+    #[test]
+    fn test_self_recursive() {
+        test_lint(
+            UnusedVariableLint::new(UnusedVariableConfig::default()).unwrap(),
+            "unused_variable",
+            "self_recursive",
         );
     }
 

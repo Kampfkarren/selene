@@ -1,0 +1,12 @@
+error[unused_variable]: recurse is defined, but never used
+  ┌─ self_recursive.lua:2:16
+  │
+2 │ local function recurse()
+  │                ^^^^^^^
+
+error[unused_variable]: nested is defined, but never used
+  ┌─ self_recursive.lua:7:16
+  │
+7 │ local function nested()
+  │                ^^^^^^
+
