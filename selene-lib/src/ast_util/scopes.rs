@@ -78,6 +78,8 @@ impl ScopeManager {
 
 #[derive(Debug, Default)]
 pub struct Scope {
+    #[cfg(feature = "roblox")]
+    pub(crate) in_type_function: bool,
     references: Vec<Id<Reference>>,
     variables: Vec<Id<Variable>>,
     blocked: Vec<Cow<'static, str>>,
@@ -164,6 +166,8 @@ pub struct FunctionCallStmt {
 
 #[derive(Default)]
 struct ScopeVisitor {
+    #[cfg(feature = "roblox")]
+    type_function_depth: usize,
     scope_manager: ScopeManager,
     scope_stack: Vec<Id<Scope>>,
 
@@ -191,6 +195,8 @@ pub enum ReferenceWrite {
 fn create_scope<N: Node>(node: N) -> Option<Scope> {
     if node.range().is_some() {
         Some(Scope {
+            #[cfg(feature = "roblox")]
+            in_type_function: false,
             blocked: Vec::new(),
             references: Vec::new(),
             variables: Vec::new(),
@@ -285,6 +291,8 @@ impl ScopeVisitor {
             let id = scopes.alloc(scope);
 
             let mut output = ScopeVisitor {
+                #[cfg(feature = "roblox")]
+                type_function_depth: 0,
                 scope_manager: ScopeManager {
                     scopes,
                     references: Arena::new(),
@@ -819,6 +827,11 @@ impl ScopeVisitor {
 
     fn open_scope<N: Node>(&mut self, node: N) {
         let scope = create_scope(node).unwrap_or_default();
+        #[cfg(feature = "roblox")]
+        let scope = Scope {
+            in_type_function: self.type_function_depth > 0,
+            ..scope
+        };
         let scope_id = self.scope_manager.scopes.alloc(scope);
         self.scope_stack.push(scope_id);
     }
@@ -833,6 +846,16 @@ impl ScopeVisitor {
 }
 
 impl Visitor for ScopeVisitor {
+    #[cfg(feature = "roblox")]
+    fn visit_type_function(&mut self, _: &ast::luau::TypeFunction) {
+        self.type_function_depth += 1;
+    }
+
+    #[cfg(feature = "roblox")]
+    fn visit_type_function_end(&mut self, _: &ast::luau::TypeFunction) {
+        self.type_function_depth -= 1;
+    }
+
     fn visit_assignment(&mut self, assignment: &ast::Assignment) {
         let mut expressions = assignment.expressions().iter();
 
