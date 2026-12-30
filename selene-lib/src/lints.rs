@@ -31,6 +31,7 @@ pub mod restricted_module_paths;
 pub mod shadowing;
 pub mod standard_library;
 pub mod suspicious_reverse_loop;
+pub mod suspicious_table_remove;
 pub mod type_check_inside_call;
 pub mod unbalanced_assignments;
 pub mod undefined_variable;

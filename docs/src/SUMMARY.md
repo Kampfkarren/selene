@@ -38,6 +38,7 @@
   - [roblox_suspicious_udim2_new](./lints/roblox_suspicious_udim2_new.md)
   - [shadowing](./lints/shadowing.md)
   - [suspicious_reverse_loop](./lints/suspicious_reverse_loop.md)
+  - [suspicious_table_remove](./lints/suspicious_table_remove.md)
   - [type_check_inside_call](./lints/type_check_inside_call.md)
   - [unbalanced_assignments](./lints/unbalanced_assignments.md)
   - [undefined_variable](./lints/undefined_variable.md)
