@@ -1,0 +1,50 @@
+error[suspicious_table_remove]: this removes the last element if `table.find` finds nothing
+  ┌─ suspicious_table_remove.lua:2:1
+  │
+2 │ table.remove(t, table.find(t, value))
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │                 │
+  │                 this can be nil
+  │
+  = help: store the result of `table.find`, and only call `table.remove` if it is not nil
+
+error[suspicious_table_remove]: this removes the last element if `table.find` finds nothing
+  ┌─ suspicious_table_remove.lua:3:1
+  │
+3 │ table.remove(t, (table.find(t, value)))
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │                  │
+  │                  this can be nil
+  │
+  = help: store the result of `table.find`, and only call `table.remove` if it is not nil
+
+error[suspicious_table_remove]: this removes the last element if `table.find` finds nothing
+  ┌─ suspicious_table_remove.lua:4:1
+  │
+4 │ table.remove(self.items, table.find(self.items, value, 2))
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │                          │
+  │                          this can be nil
+  │
+  = help: store the result of `table.find`, and only call `table.remove` if it is not nil
+
+error[suspicious_table_remove]: this removes the last element if `table.find` finds nothing
+  ┌─ suspicious_table_remove.lua:5:17
+  │
+5 │ local removed = table.remove(t, table.find(t, value))
+  │                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │                                 │
+  │                                 this can be nil
+  │
+  = help: store the result of `table.find`, and only call `table.remove` if it is not nil
+
+error[suspicious_table_remove]: this removes the last element if `table.find` finds nothing
+  ┌─ suspicious_table_remove.lua:8:9
+  │
+8 │     return table.remove(t, table.find(t, value))
+  │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  │                            │
+  │                            this can be nil
+  │
+  = help: store the result of `table.find`, and only call `table.remove` if it is not nil
+

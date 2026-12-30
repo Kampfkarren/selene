@@ -2,6 +2,8 @@
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/Kampfkarren/selene/compare/0.33.0...HEAD)
+### Added
+- Added new [`suspicious_table_remove` lint](https://kampfkarren.github.io/selene/lints/suspicious_table_remove.html), which will check for `table.remove(t, table.find(t, value))`. ([#637](https://github.com/Kampfkarren/selene/issues/637))
 
 ## [0.33.0](https://github.com/Kampfkarren/selene/releases/tag/0.33.0) - 2026-11-30
 ### Added

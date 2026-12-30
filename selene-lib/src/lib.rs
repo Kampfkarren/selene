@@ -314,6 +314,7 @@ use_lints! {
     restricted_module_paths: lints::restricted_module_paths::RestrictedModulePathsLint,
     shadowing: lints::shadowing::ShadowingLint,
     suspicious_reverse_loop: lints::suspicious_reverse_loop::SuspiciousReverseLoopLint,
+    suspicious_table_remove: lints::suspicious_table_remove::SuspiciousTableRemoveLint,
     type_check_inside_call: lints::type_check_inside_call::TypeCheckInsideCallLint,
     unbalanced_assignments: lints::unbalanced_assignments::UnbalancedAssignmentsLint,
     undefined_variable: lints::undefined_variable::UndefinedVariableLint,
