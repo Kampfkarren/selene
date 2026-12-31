@@ -208,6 +208,13 @@ jobs:
         asset_path: ./selene-light-macos.zip
         asset_name: selene-light-${{ env.VERSION }}-macos.zip
         asset_content_type: application/zip
+    - name: Upload versionless release assets
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release upload "$VERSION" \
+          selene-linux.zip selene-macos.zip selene-windows.zip \
+          selene-light-linux.zip selene-light-macos.zip selene-light-windows.zip
     - uses: actions/checkout@v4
     - name: Log in to Docker Hub
       uses: docker/login-action@v1
